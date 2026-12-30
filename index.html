@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Afreen Habib — Senior UX Designer | Neuroscience & Systems</title>
+  <meta name="description" content="Portfolio of Afreen Habib, Senior UX Designer with 10+ years of experience and a background in neuroscience and psychology." />
+
+  <!-- Open Graph / Social Share Preview -->
+  <meta property="og:title" content="Afreen Habib — Senior UX Designer" />
+  <meta property="og:description" content="Human-centric systems & cognitive UX across enterprise AI, developer SDKs, and consumer fintech." />
+  <meta property="og:type" content="website" />
+
+  <!-- Custom Monogram Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c0e'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='%23d4ff33'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='26' fill='%230b0c0e'%3EAH%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0b0c0e;
+      --surface: #14161a;
+      --surface-hover: #1c1f26;
+      --border: rgba(255, 255, 255, 0.12);
+      --text-primary: #f4f4f0;
+      --text-secondary: #9ca3af;
+      --accent: #d4ff33; /* Electric Acid Lime */
+      --accent-secondary: #6366f1; /* Cognitive Indigo */
+      --font-display: 'Syne', sans-serif;
+      --font-sans: 'Space Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    /* Subtle Architectural Grid Background */
+    body {
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom Interactive Cursor Follower */
+    .cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 14px;
+      height: 14px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.25s var(--ease-out-expo), height 0.25s var(--ease-out-expo), background 0.25s ease;
+      mix-blend-mode: difference;
+    }
+
+    .cursor-dot.active {
+      width: 72px;
+      height: 72px;
+      background: #ffffff;
+    }
+
+    @media (hover: none) {
+      .cursor-dot { display: none; }
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 1.25rem 5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(11, 12, 14, 0.78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-badge {
+      background: var(--accent);
+      color: var(--bg);
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.35rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: transform 0.25s var(--ease-out-expo), background 0.2s ease, color 0.2s ease;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: #e2ff66;
+      color: var(--bg);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-primary);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 94vh;
+      padding: 9rem 5vw 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.8rem, 7.5vw, 7.2rem);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      max-width: 16ch;
+      margin-bottom: 2rem;
+    }
+
+    .hero-title .outline-text {
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(244, 244, 240, 0.55);
+      transition: all 0.35s ease;
+    }
+
+    .hero-title:hover .outline-text {
+      color: var(--accent);
+      -webkit-text-stroke: 1.5px var(--accent);
+    }
+
+    .hero-bottom {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 3rem;
+      align-items: end;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-bio {
+      font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+      color: var(--text-secondary);
+      max-width: 54ch;
+    }
+
+    .hero-bio strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: flex-end;
+    }
+
+    /* Kinetic Marquee Strip */
+    .marquee-wrapper {
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.1rem 0;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      gap: 2.5rem;
+      animation: scrollMarquee 28s linear infinite;
+    }
+
+    .marquee-item {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .marquee-item span {
+      color: var(--accent);
+    }
+
+    @keyframes scrollMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Work / Case Studies Section */
+    .section {
+      padding: 6.5rem 5vw;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.5vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Bento Case Study Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.75rem;
+    }
+
+    .project-card {
+      grid-column: span 6;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.4s var(--ease-out-expo), border-color 0.3s ease, background 0.3s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .project-card.featured {
+      grid-column: span 12;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .project-visual {
+      min-height: 280px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+
+      position: relative;
+overflow: hidden;
+border-bottom: 1px solid var(--border);
+}
+.project-card.featured .project-visual {
+min-height: 380px;
+border-bottom: none;
+border-right: 1px solid var(--border);
+}
+/* Generative Abstract UI Previews */
+.visual-graph {
+background: radial-gradient(circle at 75% 30%, rgba(99, 102, 241, 0.32), transparent 60%),
+linear-gradient(135deg, #161922 0%, #0e1015 100%);
+}
+.visual-sdk {
+background: radial-gradient(circle at 20% 80%, rgba(212, 255, 51, 0.2), transparent 55%),
+linear-gradient(135deg, #151817 0%, #0d0f0e 100%);
+}
+.visual-disputes {
+background: radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.22), transparent 55%),
+linear-gradient(135deg, #1a151c 0%, #0f0c10 100%);
+}
+.visual-investor {
+background: radial-gradient(circle at 30% 25%, rgba(16, 185, 129, 0.24), transparent 55%),
+linear-gradient(135deg, #131b18 0%, #0c100e 100%);
+}
+.visual-chatbots {
+background: radial-gradient(circle at 70% 70%, rgba(56, 189, 248, 0.24), transparent 55%),
+linear-gradient(135deg, #131920 0%, #0c1014 100%);
+}
+.visual-2fa {
+background: radial-gradient(circle at 25% 30%, rgba(245, 158, 11, 0.22), transparent 55%),
+linear-gradient(135deg, #1c1813 0%, #100e0b 100%);
+}
+.tag-row {
+display: flex;
+flex-wrap: wrap;
+gap: 0.5rem;
+z-index: 2;
+}
+.tag {
+font-family: var(--font-mono);
+font-size: 0.75rem;
+padding: 0.3rem 0.7rem;
+border-radius: 6px;
+background: rgba(11, 12, 14, 0.72);
+border: 1px solid rgba(255, 255, 255, 0.14);
+color: var(--text-primary);
+}
+.mock-ui-wireframe {
+margin-top: auto;
+background: rgba(11, 12, 14, 0.65);
+border: 1px solid rgba(255, 255, 255, 0.12);
+border-radius: 12px;
+padding: 1.1rem;
+font-family: var(--font-mono);
+font-size: 0.78rem;
+color: var(--text-secondary);
+transition: transform 0.4s var(--ease-out-expo);
+}
+.project-card:hover .mock-ui-wireframe {
+transform: scale(1.02) translateY(-4px);
+}
+.project-body {
+padding: 2rem;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+gap: 1.5rem;
+}
+.project-meta {
+font-family: var(--font-mono);
+font-size: 0.8rem;
+color: var(--accent);
+margin-bottom: 0.5rem;
+}
+.project-title {
+font-family: var(--font-display);
+font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+font-weight: 700;
+line-height: 1.15;
+margin-bottom: 0.75rem;
+}
+.project-desc {
+color: var(--text-secondary);
+font-size: 1rem;
+}
+.project-footer {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding-top: 1.25rem;
+border-top: 1px solid var(--border);
+font-weight: 600;
+font-size: 0.92rem;
+}
+.arrow-circle {
+width: 36px;
+height: 36px;
+border-radius: 50%;
+border: 1px solid var(--border);
+display: grid;
+place-items: center;
+transition: all 0.25s ease;
+}
+.project-card:hover .arrow-circle {
+background: var(--accent);
+color: var(--bg);
+border-color: var(--accent);
+transform: rotate(45deg);
+}
+/* About / Neuroscience Edge Section */
+.about-grid {
+display: grid;
+grid-template-columns: 1fr 1.2fr;
+gap: 4rem;
+align-items: start;
+border-top: 1px solid var(--border);
+padding-top: 5rem;
+}
+.pillar-list {
+display: grid;
+gap: 1.25rem;
+}
+.pillar-card {
+background: var(--surface);
+border: 1px solid var(--border);
+padding: 1.65rem;
+border-radius: 16px;
+}
+.pillar-card h3 {
+font-family: var(--font-display);
+font-size: 1.25rem;
+margin-bottom: 0.4rem;
+color: var(--accent);
+}
+.pillar-card p {
+color: var(--text-secondary);
+font-size: 0.95rem;
+}
+/* Slide-Over Case Study Modal */
+.modal-backdrop {
+position: fixed;
+inset: 0;
+background: rgba(0, 0, 0, 0.78);
+backdrop-filter: blur(8px);
+z-index: 1000;
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.3s ease;
+display: flex;
+justify-content: flex-end;
+}
+.modal-backdrop.open {
+opacity: 1;
+pointer-events: auto;
+}
+.modal-drawer {
+width: min(760px, 100vw);
+height: 100vh;
+background: #111317;
+border-left: 1px solid var(--border);
+padding: 2.5rem 6vw;
+overflow-y: auto;
+transform: translateX(100%);
+transition: transform 0.45s var(--ease-out-expo);
+}
+.modal-backdrop.open .modal-drawer {
+transform: translateX(0);
+}
+.modal-close {
+background: var(--surface);
+color: var(--text-primary);
+border: 1px solid var(--border);
+padding: 0.5rem 1rem;
+border-radius: 999px;
+font-family: var(--font-mono);
+font-size: 0.8rem;
+cursor: pointer;
+margin-bottom: 2rem;
+}
+.modal-close:hover {
+border-color: var(--accent);
+color: var(--accent);
+}
+.modal-section {
+margin-top: 2rem;
+padding-top: 1.5rem;
+border-top: 1px solid var(--border);
+}
+.modal-section h4 {
+font-family: var(--font-mono);
+text-transform: uppercase;
+font-size: 0.8rem;
+letter-spacing: 0.1em;
+color: var(--accent);
+margin-bottom: 0.6rem;
+}
+.metrics-row {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+gap: 1rem;
+margin-top: 1.5rem;
+}
+.metric-box {
+background: var(--surface);
+border: 1px solid var(--border);
+padding: 1.2rem;
+border-radius: 12px;
+}
+.metric-box strong {
+display: block;
+font-family: var(--font-display);
+font-size: 1.75rem;
+color: var(--accent);
+}
+/* Footer */
+footer {
+padding: 5rem 5vw 3rem;
+border-top: 1px solid var(--border);
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+align-items: center;
+gap: 2rem;
+}
+.footer-cta {
+font-family: var(--font-display);
+font-size: clamp(2rem, 4vw, 3.5rem);
+font-weight: 800;
+letter-spacing: -0.03em;
+}
+/* Scroll Reveal Utility */
+.reveal {
+opacity: 0;
+transform: translateY(28px);
+transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+}
+.reveal.visible {
+opacity: 1;
+transform: translateY(0);
+}
+@media (max-width: 900px) {
+.hero-bottom,
+.about-grid,
+.project-card.featured {
+grid-template-columns: 1fr;
+}
+.project-card {
+grid-column: span 12;
+}
+.project-card.featured .project-visual {
+border-right: none;
+border-bottom: 1px solid var(--border);
+}
+.hero-actions {
+justify-content: flex-start;
+}
+nav a:not(.btn-pill) {
+display: none;
+}
+}
+
+
+AH
+AFREEN HABIB
+
+
+Selected Work
+Neuroscience + UX
+Contact
+Let’s Talk ↗
+
+Senior UX Designer • 10+ Years Experience
+
+
+Human-Centric Systems & Cognitive UX.
+
+Hi, I'm Afreen Habib. With a background in neuroscience and psychology, I design high-trust digital products—from AI-assisted fraud investigation graphs and developer SDKs to intuitive consumer fintech flows.
+Explore Case Studies ↓
+View Resume ↗
+
+Cognitive Psychology ✦ Enterprise AI Systems ✦ Network Visualization ✦ Developer Experience (SDKs) ✦ FinTech & Trust ✦ Design Systems ✦
+
+
+Cognitive Psychology ✦ Enterprise AI Systems ✦ Network Visualization ✦ Developer Experience (SDKs) ✦ FinTech & Trust ✦ Design Systems ✦
+
+
+Curated Archive (2016 — 2026)
+Selected Case Studies
+
+
+All Work (6)
+Enterprise & AI
+Consumer & FinTech
+
+Enterprise AI
+Network Graph
+Fraud Investigation
+
+
+[NODE_CLUSTER_04] ──► High-Risk Entity Link Detected
+● Confidence: 98.4% • 14 Connected Accounts Isolated
+
+
+
+
+01 / ENTERPRISE & AI SYSTEMS
+AIEP Fraud Network Graph
+Designed an interactive link-analysis workspace enabling fraud investigators to untangle multi-layered entity networks without cognitive overload.
+Read Case Study
+↗
+
+
+Developer Experience
+SDK Portal
+
+
+$ init forward-sdk --env=sandbox
+✓ Auth keys provisioned in 12s
+
+
+
+
+02 / DEVELOPER PLATFORM
+Forward SDK & API Onboarding
+Restructured developer documentation, interactive key provisioning, and sandbox testing flows to dramatically cut time-to-first-API-call.
+Read Case Study
+↗
+
+
+FinTech
+Behavioral UX
+
+
+Dispute #8841 • Guided Evidence Checklist
+Step 2 of 3: Merchant Receipt Verified
+
+
+
+
+03 / CONSUMER FINTECH
+Card Dispute Portal
+Applied behavioral psychology to calm high-anxiety financial moments—turning a fragmented claims process into a transparent, guided resolution tracker.
+Read Case Study
+↗
+
+
+WealthTech
+Decision Architecture
+
+
+Risk Tolerance Calibration • Visual Slider
+Projected 10-Yr Growth vs. Drawdown Comfort
+
+
+
+
+04 / WEALTHTECH
+Automated Investor
+Simplified robo-advisory onboarding by translating abstract financial risk metrics into intuitive, human-scale visual trade-offs.
+Read Case Study
+↗
+
+
+Conversational AI
+NLP Flows
+
+
+User Intent: "Replace damaged card abroad"
+→ Contextual Quick-Action Triggered
+
+
+
+
+05 / CONVERSATIONAL DESIGN
+Enterprise Support Chatbots
+Architected conversational decision trees and human-handoff guardrails that resolve customer issues naturally without dead-end loops.
+Read Case Study
+↗
+
+
+Security UX
+Identity & Trust
+
+
+Adaptive Step-Up Auth • Passkey / Biometric
+Zero-friction verification on trusted device
+
+
+
+
+06 / SECURITY & IDENTITY
+Two-Factor Authentication
+Balanced stringent security compliance with effortless usability, reducing authentication drop-off across mobile and web sign-ins.
+Read Case Study
+↗
+
+
+
+Background & Methodology
+Why Neuroscience Matters in UX.
+Before spending a decade designing digital products, I studied how the human brain processes perception, memory, and decision-making under stress. That foundation shapes every interface I build.
+Get in Touch ↗
+01. Cognitive Load Management
+Whether visualizing dense fraud networks or multi-step financial forms, I structure progressive disclosure around working-memory limits.
+02. Emotion-Aware Interaction
+Security alerts, card disputes, and investing trigger real stress responses. Clear feedback loops build psychological safety and trust.
+03. Systems Thinking at Scale
+From SDK ecosystems to enterprise design systems, I bridge user research, technical constraints, and measurable product outcomes.
+Available for Senior & Staff UX Roles
+Let’s build something human.
+
+
+Email Afreen
+LinkedIn ↗
+Resume ↗
+
+✕ Close Case Study
+
+
+// Custom Cursor Logic
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', (e) => {
+cursor.style.left = e.clientX + 'px';
+cursor.style.top = e.clientY + 'px';
+});
+document.querySelectorAll('[data-cursor="hover"], button, a').forEach(el => {
+el.addEventListener('mouseenter', () => cursor.classList.add('active'));
+el.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+});
+// Scroll Reveal Observer
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+entry.target.classList.add('visible');
+}
+});
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+// Category Filtering
+const filterBtns = document.querySelectorAll('.filter-btn');
+const cards = document.querySelectorAll('.project-card');
+filterBtns.forEach(btn => {
+btn.addEventListener('click', () => {
+filterBtns.forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+const filter = btn.dataset.filter;
+cards.forEach(card => {
+if (filter === 'all' || card.dataset.category === filter) {
+card.style.display = card.classList.contains('featured') && window.innerWidth > 900 ? 'grid' : 'flex';
+} else {
+card.style.display = 'none';
+}
+});
+});
+});
+// Case Study Drawer Data (Ready for your full copy & metrics)
+const caseStudies = {
+aiep: {
+tag: "ENTERPRISE & AI SYSTEMS",
+title: "AIEP Fraud Network Graph",
+summary: "An AI-assisted graph investigation tool built to help analysts uncover complex fraud rings across thousands of interconnected accounts.",
+problem: "Investigators struggled with hairball network visualizations and fragmented tabular tools, leading to slow triage and cognitive fatigue.",
+approach: "Applied visual perception principles—progressive node expansion, spatial clustering, and AI-ranked anomaly highlights—so analysts focus on high-signal connections first.",
+metrics: [
+{ value: "Add Metric", label: "Faster Investigation Triage" },
+{ value: "Add Metric", label: "Analyst Adoption Rate" }
+]
+},
+sdk: {
+tag: "DEVELOPER EXPERIENCE",
+title: "Forward SDK & API Onboarding",
+summary: "End-to-end developer portal and SDK integration workflow designed to reduce friction from initial discovery to production deployment.",
+problem: "Developers faced scattered documentation and unclear authentication steps, delaying partner integrations.",
+approach: "Created a linear, copy-pasteable quickstart architecture with live sandbox feedback and clear mental-model diagrams.",
+metrics: [
+{ value: "Add Metric", label: "Reduction in Setup Time" },
+{ value: "Add Metric", label: "Support Ticket Drop" }
+]
+},
+disputes: {
+tag: "CONSUMER FINTECH",
+title: "Card Dispute Portal",
+summary: "A self-service transaction dispute workflow that guides cardholders through filing, evidence upload, and real-time status tracking.",
+problem: "Users filing disputes experience high anxiety and often abandon forms or submit incomplete evidence, triggering costly call-center follow-ups.",
+approach: "Used plain-language framing, tailored evidence checklists per dispute type, and transparent timeline milestones.",
+metrics: [
+{ value: "Add Metric", label: "Self-Service Completion" },
+{ value: "Add Metric", label: "Fewer Status Calls" }
+]
+},
+investor: {
+tag: "WEALTHTECH",
+title: "Automated Investor",
+summary: "An automated portfolio onboarding and goal-planning experience tailored for everyday investors.",
+problem: "Traditional investment questionnaires rely on jargon that alienates new investors or leads to mismatched risk profiles.",
+approach: "Replaced abstract percentages with interactive scenario projections anchored in behavioral loss-aversion research.",
+metrics: [
+{ value: "Add Metric", label: "Onboarding Conversion" },
+{ value: "Add Metric", label: "Funded Accounts" }
+]
+},
+chatbots: {
+tag: "CONVERSATIONAL AI",
+title: "Enterprise Support Chatbots",
+summary: "Intent-driven virtual assistant flows designed to resolve high-volume customer service inquiries seamlessly.",
+problem: "Rigid keyword bots trapped users in repetitive loops and failed to preserve context when escalating to human agents.",
+approach: "Designed guided quick-reply chips, graceful fallback recovery, and warm context handoffs to live support.",
+metrics: [
+{ value: "Add Metric", label: "Containment Rate" },
+{ value: "Add Metric", label: "CSAT Improvement" }
+]
+},
+"2fa": {
+tag: "SECURITY & IDENTITY",
+title: "Two-Factor Authentication",
+summary: "Multi-factor authentication flows across web and mobile designed for maximum account protection with minimal user friction.",
+problem: "Legacy SMS codes created delays and high login abandonment, while recovery paths confused locked-out users.",
+approach: "Streamlined enrollment prompts, prioritized modern authenticator/biometric methods, and clarified device-trust controls.",
+metrics: [
+{ value: "Add Metric", label: "2FA Enrollment Lift" },
+{ value: "Add Metric", label: "Login Success Rate" }
+]
+}
+};
+const modal = document.getElementById('caseModal');
+const modalContent = document.getElementById('modalContent');
+const closeModal = document.getElementById('closeModal');
+cards.forEach(card => {
+card.addEventListener('click', () => {
+const data = caseStudies[card.dataset.project];
+if (!data) return;
+modalContent.innerHTML = `
+${data.tag}
+${data.title}
+${data.summary}
+${data.metrics.map(m => <div class="metric-box"> <strong>${m.value}</strong> <span style="color: var(--text-secondary); font-size: 0.85rem;">${m.label}</span> </div>).join('')}
+
+
+The Challenge
+${data.problem}
+Neuroscience & UX Approach
+${data.approach}
+Visual Artifacts & Screens
+
+[ Drop your Figma embeds, high-res UI mockups, or architecture diagrams here ]
+
+
+`;
+modal.classList.add('open');
+modal.setAttribute('aria-hidden', 'false');
+});
+});
+closeModal.addEventListener('click', () => {
+modal.classList.remove('open');
+modal.setAttribute('aria-hidden', 'true');
+});
+modal.addEventListener('click', (e) => {
+if (e.target === modal) {
+modal.classList.remove('open');
+modal.setAttribute('aria-hidden', 'true');
+}
+});
+
