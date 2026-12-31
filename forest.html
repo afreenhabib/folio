@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Afreen Habib — Senior UX Designer | Forest &amp; Folio Edition</title>
+  <meta name="description" content="Portfolio of Afreen Habib, Senior UX Designer with 10+ years of experience and a background in neuroscience and psychology." />
+
+  <!-- Open Graph / Social Share Preview -->
+  <meta property="og:title" content="Afreen Habib — Senior UX Designer" />
+  <meta property="og:description" content="Human-centric systems &amp; cognitive UX across enterprise AI, developer SDKs, and consumer fintech." />
+  <meta property="og:type" content="website" />
+
+  <!-- Custom Forest Emblem Favicon (Kokiri Emerald & Antique Gold) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23233d2c'/%3E%3Crect x='5' y='5' width='54' height='54' rx='10' fill='none' stroke='%23cfa652' stroke-width='2'/%3E%3Cpolygon points='32,11 36,18 28,18' fill='%23cfa652'/%3E%3Ctext x='50%25' y='62%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-weight='700' font-size='22' fill='%23f6f1e7'%3EAH%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Romantic Editorial Garamond + Carved Cinzel + Crisp Sans & Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Sunlit Pemberley Dawn + Kokiri Forest Palette */
+      --bg: #f4efe4; /* Warm Sunlit Vellum */
+      --bg-mist: #e8efe9; /* Morning Meadow Mist */
+      --surface: #fbf8f1; /* Cream Linen Card */
+      --surface-hover: #fffdf8;
+      --surface-tinted: #edf1ea; /* Soft Sage Linen */
+      --border: rgba(38, 64, 47, 0.14);
+      --border-strong: rgba(38, 64, 47, 0.28);
+      --text-primary: #1d2e23; /* Deep Forest Ink */
+      --text-secondary: #536658; /* Moss Slate */
+      --forest: #244632; /* Kokiri Emerald */
+      --forest-light: #356347;
+      --gold: #b68a38; /* Temple of Time Antique Gold */
+      --gold-bright: #cfa652;
+      --navi: #679ea4; /* Fairy Mist Aqua */
+      --shadow-soft: 0 14px 36px rgba(29, 46, 35, 0.08);
+      --shadow-hover: 0 22px 48px rgba(29, 46, 35, 0.13);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-crest: 'Cinzel', Georgia, serif;
+      --font-sans: 'DM Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    /* Sun-Dappled Morning Mist & Subtle Meadow Grid */
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 85% 55% at 15% 0%, rgba(207, 166, 82, 0.16), transparent 60%),
+        radial-gradient(ellipse 70% 55% at 88% 8%, rgba(103, 158, 164, 0.16), transparent 62%),
+        radial-gradient(ellipse 75% 60% at 50% 48%, rgba(53, 99, 71, 0.06), transparent 70%),
+        linear-gradient(to right, rgba(36, 70, 50, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(36, 70, 50, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 72px 72px, 72px 72px;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    ::selection {
+      background: rgba(36, 70, 50, 0.18);
+      color: var(--forest);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    /* Fairy-Light Custom Cursor (Warm Gold Core + Navi Mist Halo) */
+    .cursor-dot,
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      border-radius: 50%;
+      opacity: 0;
+      will-change: transform;
+      transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+    }
+
+    .cursor-dot {
+      width: 9px;
+      height: 9px;
+      background: var(--gold-bright);
+      box-shadow: 0 0 14px rgba(207, 166, 82, 0.85), 0 0 24px rgba(103, 158, 164, 0.5);
+      z-index: 9999;
+      transition: width 0.25s var(--ease-out-expo), height 0.25s var(--ease-out-expo), opacity 0.25s ease;
+    }
+
+    .cursor-ring {
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(36, 70, 50, 0.34);
+      background: rgba(207, 166, 82, 0.06);
+      z-index: 9998;
+      transition: width 0.35s var(--ease-out-expo), height 0.35s var(--ease-out-expo), border-color 0.25s ease, background 0.25s ease, opacity 0.25s ease;
+    }
+
+    .cursor-dot.visible,
+    .cursor-ring.visible {
+      opacity: 1;
+    }
+
+    .cursor-ring.active {
+      width: 60px;
+      height: 60px;
+      border-color: var(--gold);
+      background: rgba(103, 158, 164, 0.14);
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .cursor-dot,
+      .cursor-ring {
+        display: none;
+      }
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 1rem 5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(244, 239, 228, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: var(--font-crest);
+      font-weight: 600;
+      font-size: 1.08rem;
+      letter-spacing: 0.14em;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.72rem;
+    }
+
+    .logo-crest {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: #f6f1e7;
+      border: 1.5px solid var(--gold-bright);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-crest);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      box-shadow: 0 3px 12px rgba(36, 70, 50, 0.18);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--forest);
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.68rem 1.45rem;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 0.88rem;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      transition: transform 0.28s var(--ease-out-expo), background 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--forest);
+      color: #fbf8f1;
+      border-color: var(--forest);
+      box-shadow: 0 6px 18px rgba(36, 70, 50, 0.18);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: var(--forest-light);
+      color: #ffffff;
+      border-color: var(--forest-light);
+      box-shadow: 0 10px 24px rgba(36, 70, 50, 0.24);
+    }
+
+    .btn-ghost {
+      background: rgba(251, 248, 241, 0.82);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      color: var(--forest);
+      background: #ffffff;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: min(92vh, 840px);
+      padding: 6.75rem 5vw 2.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Sunlit Botanical Canopy & Sacred Geometry Backdrop */
+    .hero-botanical {
+      position: absolute;
+      right: -3vw;
+      top: 3.5rem;
+      width: min(600px, 52vw);
+      height: min(600px, 52vw);
+      opacity: 0.32;
+      pointer-events: none;
+    }
+
+    /* Floating Kokiri Fairy Motes */
+    .fairy-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .fairy-mote {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fffdf5 0%, rgba(207, 166, 82, 0.85) 45%, rgba(103, 158, 164, 0) 75%);
+      animation: floatMote var(--dur, 9s) ease-in-out infinite;
+      opacity: 0.65;
+    }
+
+    @keyframes floatMote {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.45;
+      }
+      50% {
+        transform: translate3d(var(--dx, 18px), var(--dy, -26px), 0) scale(1.25);
+        opacity: 0.88;
+      }
+    }
+
+    .hero-top {
+      max-width: 1220px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--forest);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .triforce-mark {
+      display: inline-flex;
+      align-items: center;
+      color: var(--gold);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(3rem, 6.7vw, 6.7rem);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      max-width: 15.5ch;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+    }
+
+    .hero-title .romantic-italic {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--forest);
+      position: relative;
+      display: inline-block;
+      transition: color 0.3s ease;
+    }
+
+    .hero-title .romantic-italic::after {
+      content: '';
+      position: absolute;
+      left: 0.04em;
+      right: 0.04em;
+      bottom: 0.08em;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+      opacity: 0.75;
+    }
+
+    .hero-title:hover .romantic-italic {
+      color: var(--gold);
+    }
+
+    .hero-bottom {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 3rem;
+      align-items: end;
+      padding-top: 2.2rem;
+      border-top: 1px solid var(--border);
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-bio {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 1.75vw, 1.56rem);
+      color: var(--text-secondary);
+      max-width: 56ch;
+      line-height: 1.52;
+    }
+
+    .hero-bio strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      justify-content: flex-end;
+    }
+
+    /* Kinetic Marquee Strip (Sunlit Meadow Ribbon) */
+    .marquee-wrapper {
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-tinted);
+      padding: 1.05rem 0;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      animation: scrollMarquee 32s linear infinite;
+      will-change: transform;
+    }
+
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-item {
+      font-family: var(--font-crest);
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--forest);
+      display: inline-flex;
+      align-items: center;
+      gap: 2.25rem;
+      padding-right: 2.25rem;
+    }
+
+    .marquee-item span {
+      color: var(--gold);
+    }
+
+    @keyframes scrollMarquee {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* Sections */
+    .section {
+      padding: 6.25rem 5vw;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      margin-bottom: 3.25rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.6vw, 4.2rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.04;
+      color: var(--text-primary);
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--forest);
+    }
+
+    /* Category Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      padding: 0.56rem 1.2rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--forest);
+      color: #fbf8f1;
+      border-color: var(--forest);
+      box-shadow: 0 6px 16px rgba(36, 70, 50, 0.16);
+    }
+
+    /* Bento Case Study Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.75rem;
+    }
+
+    .project-card {
+      grid-column: span 6;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.45s var(--ease-out-expo), border-color 0.3s ease, background 0.3s ease, box-shadow 0.4s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    /* Subtle Pemberley Folio Corner Brackets */
+    .project-card::before,
+    .project-card::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: rgba(182, 138, 56, 0.45);
+      border-style: solid;
+      pointer-events: none;
+      z-index: 5;
+      transition: border-color 0.3s ease, width 0.3s var(--ease-out-expo), height 0.3s var(--ease-out-expo);
+    }
+
+    .project-card::before {
+      top: 10px;
+      left: 10px;
+      border-width: 1px 0 0 1px;
+    }
+
+    .project-card::after {
+      bottom: 10px;
+      right: 10px;
+      border-width: 0 1px 1px 0;
+    }
+
+    .project-card:hover::before,
+    .project-card:hover::after {
+      border-color: var(--gold);
+      width: 22px;
+      height: 22px;
+    }
+
+    .project-card.featured {
+      grid-column: span 12;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+    }
+
+    .project-card.is-hidden {
+      display: none !important;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(182, 138, 56, 0.55);
+      background: var(--surface-hover);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .project-visual {
+      min-height: 290px;
+      padding: 1.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-card.featured .project-visual {
+      min-height: 390px;
+      border-bottom: none;
+      border-right: 1px solid var(--border);
+    }
+
+    /* Sunlit Forest & Watercolor Pemberley Atmospheric Palettes */
+    .visual-graph {
+      background:
+        radial-gradient(circle at 75% 28%, rgba(207, 166, 82, 0.28), transparent 58%),
+        linear-gradient(135deg, #dce6dc 0%, #eef2e8 100%);
+    }
+
+    .visual-sdk {
+      background:
+        radial-gradient(circle at 22% 78%, rgba(103, 158, 164, 0.24), transparent 55%),
+        linear-gradient(135deg, #e1ece9 0%, #f1efe6 100%);
+    }
+
+    .visual-disputes {
+      background:
+        radial-gradient(circle at 80% 24%, rgba(198, 148, 132, 0.26), transparent 56%),
+        linear-gradient(135deg, #efe4dc 0%, #f6f0e6 100%);
+    }
+
+    .visual-investor {
+      background:
+        radial-gradient(circle at 30% 25%, rgba(74, 130, 94, 0.22), transparent 56%),
+        linear-gradient(135deg, #dce8de 0%, #f0f2e9 100%);
+    }
+
+    .visual-chatbots {
+      background:
+        radial-gradient(circle at 70% 70%, rgba(103, 158, 164, 0.25), transparent 56%),
+        linear-gradient(135deg, #e0eaec 0%, #f2f0e8 100%);
+    }
+
+    .visual-2fa {
+      background:
+        radial-gradient(circle at 25% 30%, rgba(207, 166, 82, 0.28), transparent 56%),
+        linear-gradient(135deg, #eee5d4 0%, #f6f1e6 100%);
+    }
+
+    .visual-schematic {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.56;
+      pointer-events: none;
+      transition: transform 0.6s var(--ease-out-expo), opacity 0.4s ease;
+    }
+
+    .project-card:hover .visual-schematic {
+      transform: scale(1.04);
+      opacity: 0.82;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      background: rgba(251, 248, 241, 0.88);
+      border: 1px solid rgba(36, 70, 50, 0.18);
+      color: var(--forest);
+      backdrop-filter: blur(6px);
+    }
+
+    .mock-ui-wireframe {
+      margin-top: auto;
+      position: relative;
+      z-index: 2;
+      background: rgba(251, 248, 241, 0.9);
+      border: 1px solid rgba(36, 70, 50, 0.16);
+      border-left: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      backdrop-filter: blur(8px);
+      transition: transform 0.4s var(--ease-out-expo), border-color 0.3s ease;
+    }
+
+    .mock-ui-wireframe .wireframe-accent {
+      color: var(--forest);
+      font-weight: 500;
+      margin-top: 0.35rem;
+    }
+
+    .project-card:hover .mock-ui-wireframe {
+      transform: scale(1.02) translateY(-4px);
+      border-color: rgba(182, 138, 56, 0.55);
+    }
+
+    .project-body {
+      padding: 2.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .project-meta {
+      font-family: var(--font-crest);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 2.4vw, 2.25rem);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.7rem;
+      color: var(--text-primary);
+    }
+
+    .project-desc {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+
+    .project-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--forest);
+    }
+
+    .arrow-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--forest);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      transition: all 0.3s var(--ease-out-expo);
+    }
+
+    .project-card:hover .arrow-circle {
+      background: var(--forest);
+      color: #fbf8f1;
+      border-color: var(--forest);
+      transform: rotate(45deg);
+    }
+
+    /* About / Neuroscience Edge Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+      align-items: start;
+      border-top: 1px solid var(--border);
+      padding-top: 5rem;
+    }
+
+    .about-copy {
+      font-family: var(--font-display);
+      color: var(--text-secondary);
+      font-size: 1.32rem;
+      line-height: 1.58;
+      margin: 1.5rem 0 2rem;
+      max-width: 48ch;
+    }
+
+    .about-copy strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .about-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.85rem;
+    }
+
+    .about-life {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.8rem;
+    }
+
+    .life-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--forest);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .pillar-list {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      padding: 1.75rem;
+      border-radius: 14px;
+      box-shadow: var(--shadow-soft);
+      transition: border-color 0.25s ease, transform 0.35s var(--ease-out-expo), box-shadow 0.25s ease;
+    }
+
+    .pillar-card:hover {
+      border-color: var(--gold);
+      box-shadow: var(--shadow-hover);
+      transform: translateX(4px);
+    }
+
+    .pillar-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.42rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+      color: var(--text-primary);
+    }
+
+    .pillar-card h3 span {
+      font-family: var(--font-crest);
+      font-size: 0.95rem;
+      color: var(--gold);
+      margin-right: 0.5rem;
+    }
+
+    .pillar-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    /* Slide-Over Sunlit Vellum Case Study Drawer Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 38, 29, 0.52);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-drawer {
+      width: min(760px, 100vw);
+      height: 100vh;
+      background: #faf6ee;
+      border-left: 1px solid rgba(182, 138, 56, 0.4);
+      padding: 0 clamp(1.5rem, 5vw, 3.5rem) 4rem;
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 0.45s var(--ease-out-expo);
+      box-shadow: -24px 0 60px rgba(24, 38, 29, 0.18);
+    }
+
+    .modal-backdrop.open .modal-drawer {
+      transform: translateX(0);
+    }
+
+    .modal-close-bar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(250, 246, 238, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 1.55rem 0 1.15rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-close {
+      background: var(--surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      padding: 0.5rem 1.05rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .modal-close:hover {
+      border-color: var(--forest);
+      color: #fbf8f1;
+      background: var(--forest);
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.06;
+      margin-bottom: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .modal-summary {
+      font-family: var(--font-display);
+      color: var(--text-secondary);
+      font-size: 1.28rem;
+      line-height: 1.58;
+    }
+
+    .modal-section {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .modal-section h4 {
+      font-family: var(--font-crest);
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-bottom: 0.7rem;
+    }
+
+    .modal-section p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.68;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1rem;
+      margin-top: 1.75rem;
+    }
+
+    .metric-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 2.5px solid var(--forest);
+      padding: 1.2rem;
+      border-radius: 12px;
+    }
+
+    .metric-box strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 600;
+      color: var(--forest);
+      margin-bottom: 0.2rem;
+      line-height: 1.1;
+    }
+
+    .metric-box span {
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+    }
+
+    .artifact-dropzone {
+      background: var(--surface-tinted);
+      border: 1px dashed rgba(36, 70, 50, 0.3);
+      border-radius: 12px;
+      padding: 2.25rem 1.5rem;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .case-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.5rem;
+      padding: 1.15rem 1.25rem;
+      background: var(--surface-tinted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .case-meta-item span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+
+    .case-meta-item strong {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.35;
+      display: block;
+    }
+
+    .case-live-link {
+      margin-top: 1.25rem;
+    }
+
+    .case-subblocks {
+      display: grid;
+      gap: 0.9rem;
+      margin-top: 1.15rem;
+    }
+
+    .case-subblock {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+    }
+
+    .case-subblock h5 {
+      font-family: var(--font-display);
+      font-size: 1.22rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .case-subblock p {
+      font-size: 0.92rem;
+      line-height: 1.62;
+    }
+
+    .case-quote {
+      margin-top: 1rem;
+      padding: 1.2rem 1.35rem;
+      background: var(--surface-tinted);
+      border-left: 3px solid var(--forest);
+      border-radius: 0 12px 12px 0;
+      font-family: var(--font-display);
+      color: var(--text-primary);
+      font-size: 1.22rem;
+      font-style: italic;
+      line-height: 1.56;
+    }
+
+    .case-quote cite {
+      display: block;
+      margin-top: 0.55rem;
+      font-style: normal;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--forest);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .artifact-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .artifact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 18px rgba(29, 46, 35, 0.06);
+    }
+
+    .artifact-card.wide {
+      grid-column: 1 / -1;
+    }
+
+    .artifact-card img {
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      object-fit: contain;
+      background: #efeae0;
+      display: block;
+      padding: 0.7rem;
+    }
+
+    .artifact-card figcaption {
+      padding: 0.75rem 1rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    footer {
+      padding: 5rem 5vw 3.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2.5rem;
+      background: linear-gradient(180deg, transparent, rgba(232, 239, 233, 0.68));
+    }
+
+    .footer-cta {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: var(--text-primary);
+    }
+
+    .footer-cta em {
+      font-style: italic;
+      color: var(--forest);
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    /* Scroll Reveal Utility */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s var(--ease-out-expo), transform 0.75s var(--ease-out-expo);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .marquee-track,
+      .fairy-mote {
+        animation: none;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .cursor-dot,
+      .cursor-ring {
+        display: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        min-height: auto;
+        padding-top: 7.5rem;
+      }
+      .hero-bottom,
+      .about-grid,
+      .project-card.featured {
+        grid-template-columns: 1fr;
+      }
+      .project-card {
+        grid-column: span 12;
+      }
+      .project-card.featured .project-visual {
+        min-height: 270px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .hero-actions {
+        justify-content: flex-start;
+      }
+      nav a:not(.btn-pill) {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fairy-Light Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Sticky Sunlit Glassmorphic Header -->
+  <header>
+    <a href="#" class="logo" data-cursor="hover">
+      <span class="logo-crest">AH</span>
+      <span>AFREEN HABIB</span>
+    </a>
+    <nav aria-label="Primary Navigation">
+      <a href="#work">Selected Work</a>
+      <a href="#about">Neuroscience + UX</a>
+      <a href="#contact">Contact</a>
+      <a href="mailto:afreen.z.habib@gmail.com" class="btn-pill btn-primary" data-magnetic>Let’s Talk ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <!-- Subtle Floating Kokiri Forest Fairy Motes -->
+      <div class="fairy-layer" aria-hidden="true">
+        <span class="fairy-mote" style="width: 10px; height: 10px; top: 22%; left: 66%; --dur: 8s; --dx: 22px; --dy: -28px;"></span>
+        <span class="fairy-mote" style="width: 7px; height: 7px; top: 38%; left: 78%; --dur: 11s; --dx: -16px; --dy: -22px; animation-delay: 1.5s;"></span>
+        <span class="fairy-mote" style="width: 12px; height: 12px; top: 18%; left: 84%; --dur: 9.5s; --dx: -20px; --dy: 18px; animation-delay: 0.7s;"></span>
+        <span class="fairy-mote" style="width: 6px; height: 6px; top: 52%; left: 58%; --dur: 10.5s; --dx: 14px; --dy: -18px; animation-delay: 2.2s;"></span>
+        <span class="fairy-mote" style="width: 8px; height: 8px; top: 29%; left: 48%; --dur: 12s; --dx: 12px; --dy: -20px; animation-delay: 3s;"></span>
+      </div>
+
+      <!-- Subtle Sacred Meadow Geometry + Botanical Fern Backdrop -->
+      <svg class="hero-botanical" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="230" cy="190" r="155" stroke="#b68a38" stroke-width="0.9" stroke-dasharray="5 6" />
+        <circle cx="230" cy="190" r="112" stroke="#244632" stroke-width="0.8" opacity="0.55" />
+        <!-- Subtle Triforce-inspired Sacred Triad -->
+        <polygon points="230,96 266,158 194,158" stroke="#b68a38" stroke-width="1.25" fill="rgba(207,166,82,0.08)" />
+        <polygon points="194,158 230,220 158,220" stroke="#b68a38" stroke-width="1.25" fill="rgba(207,166,82,0.05)" />
+        <polygon points="266,158 302,220 230,220" stroke="#b68a38" stroke-width="1.25" fill="rgba(207,166,82,0.05)" />
+        <!-- Botanical Meadow Leaves -->
+        <path d="M120 335 C165 280, 215 245, 295 195" stroke="#244632" stroke-width="1.1" opacity="0.65" />
+        <path d="M168 286 C158 260, 174 242, 198 256 C188 274, 178 282, 168 286 Z" stroke="#244632" stroke-width="1" fill="rgba(53,99,71,0.12)" />
+        <path d="M210 252 C226 268, 250 264, 248 240 C230 242, 220 246, 210 252 Z" stroke="#244632" stroke-width="1" fill="rgba(53,99,71,0.12)" />
+        <path d="M250 225 C242 200, 260 185, 280 202 C270 216, 260 222, 250 225 Z" stroke="#244632" stroke-width="1" fill="rgba(103,158,164,0.16)" />
+      </svg>
+
+      <div class="hero-top">
+        <div class="eyebrow">
+          <span class="triforce-mark" aria-hidden="true">
+            <svg width="16" height="14" viewBox="0 0 18 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="9,1 13,8 5,8" fill="#b68a38" />
+              <polygon points="5,8 9,15 1,15" fill="#b68a38" />
+              <polygon points="13,8 17,15 9,15" fill="#b68a38" />
+            </svg>
+          </span>
+          <span>Senior UX Designer • 10+ Years Experience</span>
+        </div>
+        <h1 class="hero-title">
+          Human-Centric <span class="romantic-italic">Systems</span> &amp; Cognitive UX.
+        </h1>
+      </div>
+
+      <div class="hero-bottom">
+        <p class="hero-bio">
+          Hi, I'm <strong>Afreen Habib</strong>. With 10+ years of experience and a background in <strong>neuroscience and psychology</strong>,
+          I seek to make complex digital journeys engaging, human-centric, and serene—from AI-assisted fraud graphs
+          and white-label developer SDKs to intuitive consumer fintech flows.
+        </p>
+        <div class="hero-actions">
+          <a href="#work" class="btn-pill btn-primary" data-magnetic>Explore Case Studies ↓</a>
+          <a href="https://docs.google.com/document/d/1b4sWLPiPGykEZUdR4TwDPPREggNrMzNVcL_ewLjkuUg/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-pill btn-ghost" data-magnetic>View Resume ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kinetic Marquee Strip -->
+    <div class="marquee-wrapper" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-item">
+          Cognitive Psychology <span>✦</span>
+          Enterprise AI Systems <span>△</span>
+          Network Visualization <span>✦</span>
+          Developer Experience (SDKs) <span>△</span>
+          FinTech &amp; Trust <span>✦</span>
+          Design Systems <span>△</span>
+        </div>
+        <div class="marquee-item">
+          Cognitive Psychology <span>✦</span>
+          Enterprise AI Systems <span>△</span>
+          Network Visualization <span>✦</span>
+          Developer Experience (SDKs) <span>△</span>
+          FinTech &amp; Trust <span>✦</span>
+          Design Systems <span>△</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Selected Case Studies Section -->
+    <section id="work" class="section">
+      <div class="section-header reveal">
+        <div>
+          <div class="eyebrow"><span style="color: var(--gold);" aria-hidden="true">✦</span> Curated Folio (2016 — 2026)</div>
+          <h2 class="section-title">Selected <em>Case Studies</em></h2>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter case studies by category">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Work (6)</button>
+          <button type="button" class="filter-btn" data-filter="enterprise" aria-pressed="false">Enterprise &amp; AI</button>
+          <button type="button" class="filter-btn" data-filter="fintech" aria-pressed="false">Consumer &amp; FinTech</button>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <!-- I. AIEP Fraud Network Graph -->
+        <article class="project-card featured reveal" data-category="enterprise" data-project="aiep" data-cursor="hover" role="button" tabindex="0" aria-label="Read case study: AIEP Fraud Network Graph">
+          <div class="project-visual visual-graph">
+            <svg class="visual-schematic" viewBox="0 0 600 380" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="310" cy="140" r="105" stroke="rgba(182,138,56,0.35)" stroke-width="1" stroke-dasharray="5 5" />
+              <line x1="160" y1="165" x2="310" y2="122" stroke="#244632" stroke-width="1.3" stroke-dasharray="4 4" />
+              <line x1="310" y1="122" x2="448" y2="176" stroke="#b68a38" stroke-width="1.8" />
+              <line x1="310" y1="122" x2="375" y2="236" stroke="#244632" stroke-width="1.2" />
+              <line x1="160" y1="165" x2="236" y2="254" stroke="#679ea4" stroke-width="1.2" />
+              <line x1="448" y1="176" x2="508" y2="96" stroke="#b68a38" stroke-width="1.2" stroke-dasharray="3 3" />
+              <circle cx="310" cy="122" r="24" stroke="#b68a38" stroke-width="1.5" fill="rgba(207,166,82,0.16)" />
+              <circle cx="310" cy="122" r="6" fill="#244632" />
+              <circle cx="448" cy="176" r="13" stroke="#244632" stroke-width="1.3" fill="rgba(53,99,71,0.14)" />
+              <circle cx="160" cy="165" r="9" stroke="#679ea4" stroke-width="1.3" fill="rgba(103,158,164,0.18)" />
+              <circle cx="375" cy="236" r="8" stroke="#244632" stroke-width="1.2" />
+              <circle cx="236" cy="254" r="5" fill="#679ea4" />
+              <circle cx="508" cy="96" r="5" fill="#b68a38" />
+            </svg>
+            <div class="tag-row">
+              <span class="tag">Enterprise AI</span>
+              <span class="tag">Network Graph</span>
+              <span class="tag">Fraud Investigation</span>
+            </div>
+            <div class="mock-ui-wireframe">
+              <div>[NODE_CLUSTER_04] ──► High-Risk Entity Link Detected</div>
+              <div class="wireframe-accent">✦ Confidence: 98.4% • 14 Connected Accounts Isolated</div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-meta">I / ENTERPRISE &amp; AI SYSTEMS</div>
+              <h3 class="project-title">AIEP Fraud Network Graph</h3>
+              <p class="project-desc">
+                Designed an interactive link-analysis workspace enabling fraud investigators to untangle multi-layered entity networks without cognitive overload.
+              </p>
+            </div>
+            <div class="project-footer">
+              <span>Read Case Study</span>
+              <span class="arrow-circle" aria-hidden="true">↗</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- II. Forward SDK & API Onboarding -->
+        <article class="project-card reveal" data-category="enterprise" data-project="sdk" data-cursor="hover" role="button" tabindex="0" aria-label="Read case study: Forward SDK and API Onboarding">
+          <div class="project-visual visual-sdk">
+            <svg class="visual-schematic" viewBox="0 0 500 290" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="285" y="48" width="155" height="90" rx="8" stroke="#244632" stroke-width="1.2" stroke-dasharray="4 4" fill="rgba(251,248,241,0.35)" />
+              <path d="M85 118 H285" stroke="#b68a38" stroke-width="1.4" />
+              <polygon points="85,110 93,118 85,126 77,118" fill="#b68a38" />
+              <circle cx="185" cy="118" r="5" stroke="#244632" stroke-width="1.4" fill="#fbf8f1" />
+              <line x1="308" y1="78" x2="405" y2="78" stroke="#244632" stroke-width="1.5" />
+              <line x1="308" y1="98" x2="375" y2="98" stroke="#679ea4" stroke-width="1.5" />
+              <line x1="308" y1="118" x2="418" y2="118" stroke="rgba(36,70,50,0.35)" stroke-width="1.5" />
+            </svg>
+            <div class="tag-row">
+              <span class="tag">Developer Experience</span>
+              <span class="tag">SDK Portal</span>
+            </div>
+            <div class="mock-ui-wireframe">
+              <div>$ init forward-sdk --env=sandbox</div>
+              <div class="wireframe-accent">✓ Auth keys provisioned in 12s</div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-meta">II / DEVELOPER PLATFORM</div>
+              <h3 class="project-title">Forward SDK &amp; API Onboarding</h3>
+              <p class="project-desc">
+                Restructured developer documentation, interactive key provisioning, and sandbox testing flows to dramatically cut time-to-first-API-call.
+              </p>
+            </div>
+            <div class="project-footer">
+              <span>Read Case Study</span>
+              <span class="arrow-circle" aria-hidden="true">↗</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- III. Card Dispute Portal -->
+        <article class="project-card reveal" data-category="fintech" data-project="disputes" data-cursor="hover" role="button" tabindex="0" aria-label="Read case study: Card Dispute Portal">
+          <div class="project-visual visual-disputes">
+            <svg class="visual-schematic" viewBox="0 0 500 290" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <line x1="85" y1="118" x2="415" y2="118" stroke="rgba(36,70,50,0.22)" stroke-width="1.5" />
+              <line x1="85" y1="118" x2="250" y2="118" stroke="#b68a38" stroke-width="2" />
+              <circle cx="85" cy="118" r="8" fill="#244632" />
+              <circle cx="250" cy="118" r="11" stroke="#b68a38" stroke-width="2" fill="#fbf8f1" />
+              <circle cx="415" cy="118" r="8" stroke="rgba(36,70,50,0.4)" stroke-width="1.4" fill="#fbf8f1" />
+            </svg>
+            <div class="tag-row">
+              <span class="tag">FinTech</span>
+              <span class="tag">Behavioral UX</span>
+            </div>
+            <div class="mock-ui-wireframe">
+              <div>Dispute #8841 • Guided Evidence Checklist</div>
+              <div class="wireframe-accent">Step 2 of 3: Merchant Receipt Verified</div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-meta">III / CONSUMER FINTECH</div>
+              <h3 class="project-title">Card Dispute Portal</h3>
+              <p class="project-desc">
+                Applied behavioral psychology to calm high-anxiety financial moments—turning a fragmented claims process into a transparent, guided resolution tracker.
+              </p>
+            </div>
+            <div class="project-footer">
+              <span>Read Case Study</span>
+              <span class="arrow-circle" aria-hidden="true">↗</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- IV. Automated Investor -->
+        <article class="project-card reveal" data-category="fintech" data-project="investor" data-cursor="hover" role="button" tabindex="0" aria-label="Read case study: Automated Investor">
+          <div class="project-visual visual-investor">
+            <svg class="visual-schematic" viewBox="0 0 500 290" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M50 185 C140 180, 210 135, 310 105 C365 88, 410 72, 455 56" stroke="#244632" stroke-width="2" />
+              <path d="M50 185 C140 184, 215 160, 310 144 C365 136, 410 128, 455 118" stroke="#b68a38" stroke-width="1.5" stroke-dasharray="4 4" />
+              <circle cx="310" cy="105" r="7" fill="#b68a38" />
+              <circle cx="310" cy="105" r="16" stroke="#244632" stroke-width="1" opacity="0.5" />
+            </svg>
+            <div class="tag-row">
+              <span class="tag">WealthTech</span>
+              <span class="tag">Decision Architecture</span>
+            </div>
+            <div class="mock-ui-wireframe">
+              <div>Risk Tolerance Calibration • Visual Slider</div>
+              <div class="wireframe-accent">Projected 10-Yr Growth vs. Drawdown Comfort</div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-meta">IV / WEALTHTECH • NAVY FEDERAL</div>
+              <h3 class="project-title">Automated Investor</h3>
+              <p class="project-desc">
+                Simplified robo-advisory onboarding by translating abstract financial risk metrics into intuitive, human-scale visual trade-offs.
+              </p>
+            </div>
+            <div class="project-footer">
+              <span>Read Case Study</span>
+              <span class="arrow-circle" aria-hidden="true">↗</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- V. Enterprise Support Chatbots -->
+        <article class="project-card reveal" data-category="enterprise" data-project="chatbots" data-cursor="hover" role="button" tabindex="0" aria-label="Read case study: Enterprise Support Chatbots">
+          <div class="project-visual visual-chatbots">
+            <svg class="visual-schematic" viewBox="0 0 500 290" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="85" y="68" width="155" height="36" rx="18" stroke="#679ea4" stroke-width="1.4" fill="rgba(251,248,241,0.45)" />
+              <rect x="260" y="122" width="165" height="36" rx="18" stroke="#244632" stroke-width="1.4" fill="rgba(251,248,241,0.55)" />
+              <path d="M240 86 C265 86, 265 140, 260 140" stroke="#b68a38" stroke-width="1.4" stroke-dasharray="3 3" />
+            </svg>
+            <div class="tag-row">
+              <span class="tag">Conversational AI</span>
+              <span class="tag">NLP Flows</span>
+            </div>
+            <div class="mock-ui-wireframe">
+              <div>User Intent: "Replace damaged card abroad"</div>
+              <div class="wireframe-accent">→ Contextual Quick-Action Triggered</div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-meta">V / CONVERSATIONAL DESIGN</div>
+              <h3 class="project-title">Enterprise Support Chatbots</h3>
+              <p class="project-desc">
+                Architected conversational decision trees and human-handoff guardrails that resolve customer issues naturally without dead-end loops.
+              </p>
+            </div>
+            <div class="project-footer">
+              <span>Read Case Study</span>
+              <span class="arrow-circle" aria-hidden="true">↗</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- VI. Two-Factor Authentication -->
+        <article class="project-card featured reveal" data-category="fintech" data-project="2fa" data-cursor="hover" role="button" tabindex="0" aria-label="Read case study: Two-Factor Authentication">
+          <div class="project-visual visual-2fa">
+            <svg class="visual-schematic" viewBox="0 0 600 380" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="380" cy="170" r="92" stroke="rgba(182,138,56,0.45)" stroke-width="1.2" stroke-dasharray="6 6" />
+              <polygon points="380,96 444,206 316,206" stroke="rgba(36,70,50,0.3)" stroke-width="1.2" fill="rgba(251,248,241,0.22)" />
+              <circle cx="380" cy="170" r="54" stroke="#b68a38" stroke-width="1.4" />
+              <circle cx="380" cy="170" r="24" stroke="#244632" stroke-width="1.75" fill="rgba(251,248,241,0.68)" />
+              <path d="M370 170 L377 177 L392 162" stroke="#244632" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div class="tag-row">
+              <span class="tag">Security UX</span>
+              <span class="tag">Identity &amp; Trust</span>
+            </div>
+            <div class="mock-ui-wireframe">
+              <div>Adaptive Step-Up Auth • Passkey / Biometric</div>
+              <div class="wireframe-accent">Zero-friction verification on trusted device</div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-meta">VI / SECURITY &amp; IDENTITY • NAVY FEDERAL</div>
+              <h3 class="project-title">Two-Factor Authentication</h3>
+              <p class="project-desc">
+                Balanced stringent security compliance with effortless usability, reducing authentication drop-off across mobile and web sign-ins.
+              </p>
+            </div>
+            <div class="project-footer">
+              <span>Read Case Study</span>
+              <span class="arrow-circle" aria-hidden="true">↗</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- About / Neuroscience Methodology Section -->
+    <section id="about" class="section">
+      <div class="about-grid reveal">
+        <div>
+          <div class="eyebrow"><span style="color: var(--gold);" aria-hidden="true">✦</span> Background &amp; Methodology</div>
+          <h2 class="section-title">Why <em>Neuroscience</em> Matters in UX.</h2>
+          <p class="about-copy">
+            I have a passion to learn how humans think in social environments and in the digital space, and I strive to
+            work on socially driven projects that help drive change in local communities and society as a whole.
+            Currently at <strong>Visa</strong> creating white-label and SDK offerings for financial institutions—and previously
+            leading consumer fintech and security initiatives at <strong>Navy Federal Credit Union</strong>.
+          </p>
+          <div class="about-actions">
+            <a href="mailto:afreen.z.habib@gmail.com" class="btn-pill btn-primary" data-magnetic>Get in Touch ↗</a>
+            <a href="https://youtu.be/gaGNjv1PijM" target="_blank" rel="noopener noreferrer" class="btn-pill btn-ghost" data-magnetic>Refresh DC 2020 Talk ↗</a>
+          </div>
+          <div class="eyebrow" style="margin-bottom: 0.6rem; font-size: 0.72rem;"><span style="color: var(--gold);" aria-hidden="true">△</span> In the Meadow &amp; Off the Clock</div>
+          <div class="about-life">
+            <span class="life-tag">Parenting my lil plants</span>
+            <span class="life-tag">Duolingo-ing Japanese</span>
+            <span class="life-tag">Going to emo concerts</span>
+          </div>
+        </div>
+
+        <div class="pillar-list">
+          <div class="pillar-card">
+            <h3><span>I.</span>Cognitive Load Management</h3>
+            <p>
+              Whether visualizing dense fraud networks or multi-step financial forms, I structure progressive disclosure around working-memory limits.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <h3><span>II.</span>Emotion-Aware Interaction</h3>
+            <p>
+              Security alerts, card disputes, and investing trigger real stress responses. Clear feedback loops build psychological safety and trust.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <h3><span>III.</span>Systems Thinking at Scale</h3>
+            <p>
+              From white-label SDK ecosystems to enterprise design systems, I bridge user research, technical constraints, and measurable product outcomes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer / Contact -->
+  <footer id="contact" class="reveal">
+    <div>
+      <div class="eyebrow"><span style="color: var(--gold);" aria-hidden="true">✦</span> Available for Senior &amp; Staff UX Roles</div>
+      <h2 class="footer-cta">Let’s build something <em>human.</em></h2>
+    </div>
+    <div class="footer-actions">
+      <a href="mailto:afreen.z.habib@gmail.com" class="btn-pill btn-primary" data-magnetic>Email Afreen</a>
+      <a href="https://www.linkedin.com/in/afreenhabib/" target="_blank" rel="noopener noreferrer" class="btn-pill btn-ghost" data-magnetic>LinkedIn ↗</a>
+      <a href="https://docs.google.com/document/d/1b4sWLPiPGykEZUdR4TwDPPREggNrMzNVcL_ewLjkuUg/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-pill btn-ghost" data-magnetic>Resume ↗</a>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Sunlit Vellum Case Study Drawer Modal -->
+  <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-drawer">
+      <div class="modal-close-bar">
+        <button type="button" class="modal-close" id="closeModal">✕ Close Case Study</button>
+      </div>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // Fairy-Light Custom Cursor Follower
+    (function initCursor() {
+      const dot = document.getElementById('cursorDot');
+      const ring = document.getElementById('cursorRing');
+      if (!dot || !ring || window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
+
+      let targetX = -100;
+      let targetY = -100;
+      let dotX = -100;
+      let dotY = -100;
+      let ringX = -100;
+      let ringY = -100;
+      let visible = false;
+
+      document.addEventListener('mousemove', (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+        if (!visible) {
+          dotX = ringX = targetX;
+          dotY = ringY = targetY;
+          dot.classList.add('visible');
+          ring.classList.add('visible');
+          visible = true;
+        }
+      });
+
+      document.addEventListener('mouseleave', () => {
+        dot.classList.remove('visible');
+        ring.classList.remove('visible');
+        visible = false;
+      });
+
+      function animateCursor() {
+        dotX += (targetX - dotX) * 0.32;
+        dotY += (targetY - dotY) * 0.32;
+        ringX += (targetX - ringX) * 0.14;
+        ringY += (targetY - ringY) * 0.14;
+        dot.style.transform = `translate3d(${dotX}px, ${dotY}px, 0) translate(-50%, -50%)`;
+        ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+        requestAnimationFrame(animateCursor);
+      }
+      requestAnimationFrame(animateCursor);
+
+      document.querySelectorAll('[data-cursor="hover"], button, a').forEach((el) => {
+        el.addEventListener('mouseenter', () => ring.classList.add('active'));
+        el.addEventListener('mouseleave', () => ring.classList.remove('active'));
+      });
+
+      document.querySelectorAll('[data-magnetic]').forEach((btn) => {
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.16;
+          const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.16;
+          btn.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = '';
+        });
+      });
+    })();
+
+    // Scroll Reveal IntersectionObserver
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // Category Filtering
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+
+        const filter = btn.dataset.filter;
+        cards.forEach((card) => {
+          const matches = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('is-hidden', !matches);
+          if (matches) {
+            card.classList.add('visible');
+          }
+        });
+      });
+    });
+
+    // Case Study Drawer Data (Automated Investor & 2FA migrated from legacy Wix portfolio)
+    const caseStudies = {
+      aiep: {
+        tag: 'ENTERPRISE & AI SYSTEMS',
+        title: 'AIEP Fraud Network Graph',
+        summary:
+          'An AI-assisted graph investigation tool built to help analysts uncover complex fraud rings across thousands of interconnected accounts.',
+        problem:
+          'Investigators struggled with hairball network visualizations and fragmented tabular tools, leading to slow triage and cognitive fatigue.',
+        approach:
+          'Applied visual perception principles—progressive node expansion, spatial clustering, and AI-ranked anomaly highlights—so analysts focus on high-signal connections first.',
+        metrics: [
+          { value: 'Add Metric', label: 'Faster Investigation Triage' },
+          { value: 'Add Metric', label: 'Analyst Adoption Rate' }
+        ],
+        artifactNote: '[ Ready for your AIEP copy, metrics, Figma embeds, or architecture diagrams ]'
+      },
+      sdk: {
+        tag: 'DEVELOPER EXPERIENCE',
+        title: 'Forward SDK & API Onboarding',
+        summary:
+          'End-to-end white-label developer portal and SDK integration workflow designed to reduce friction from initial discovery to production deployment.',
+        problem:
+          'Developers faced scattered documentation and unclear authentication steps, delaying financial-institution partner integrations.',
+        approach:
+          'Created a linear, copy-pasteable quickstart architecture with live sandbox feedback and clear mental-model diagrams.',
+        metrics: [
+          { value: 'Add Metric', label: 'Reduction in Setup Time' },
+          { value: 'Add Metric', label: 'Support Ticket Drop' }
+        ],
+        artifactNote: '[ Ready for your Forward SDK copy, metrics, Figma embeds, or sandbox flows ]'
+      },
+      disputes: {
+        tag: 'CONSUMER FINTECH',
+        title: 'Card Dispute Portal',
+        summary:
+          'A self-service transaction dispute workflow that guides cardholders through filing, evidence upload, and real-time status tracking.',
+        problem:
+          'Users filing disputes experience high anxiety and often abandon forms or submit incomplete evidence, triggering costly call-center follow-ups.',
+        approach:
+          'Used plain-language framing, tailored evidence checklists per dispute type, and transparent timeline milestones.',
+        metrics: [
+          { value: 'Add Metric', label: 'Self-Service Completion' },
+          { value: 'Add Metric', label: 'Fewer Status Calls' }
+        ],
+        artifactNote:
+          '[ Password-protected on Wix — share or paste your Card Dispute Portal copy & screens to migrate here ]'
+      },
+      investor: {
+        tag: 'WEALTHTECH • NAVY FEDERAL CREDIT UNION',
+        title: 'Automated Investor',
+        meta: [
+          { label: 'Role', value: 'Lead UX Designer / Project Lead' },
+          { label: 'Timeline', value: '2020–2021 (8 months)' },
+          { label: 'Team', value: '1 UX, 1 UX Writer, 1 Visual, 1 BA, 7 Eng' },
+          { label: 'Platform', value: 'Adobe XD • Desktop & Responsive Mobile' }
+        ],
+        liveUrl: 'https://www.navyfederaldigitalinvestor.com/',
+        liveLabel: 'Visit Live Digital Investor Site ↗',
+        summary:
+          'Managing your own investment portfolio, watching a volatile market, and not knowing when to buy or sell can be tiring and confusing to a new investor. We created Digital Advisor—an automated robo-advisor that invests toward financial goals automatically, gives members a clear financial snapshot each login, and lets them monitor and adjust risk tolerance over time.',
+        metrics: [
+          { value: '30%', label: 'Members Very Familiar w/ Investing (Baseline)' },
+          { value: '4 Rounds', label: 'Iterative Member Usability Testing' },
+          { value: '2021', label: 'Launched Across Digital Investor' }
+        ],
+        problem:
+          'Navy Federal Credit Union previously offered a self-directed investing tool, leaving out members who lacked the knowledge or confidence to start—only 30% of members were very familiar with investing (53% at least somewhat familiar). Because our membership spanned diverse life stages and demographics, our challenge was providing tailored portfolio recommendations aligned with each member’s real financial goals and comfort with risk.',
+        approach:
+          'Building on top of the existing Digital Investor platform, we leveraged established accessibility patterns and focused on reframing abstract financial onboarding around concrete life milestones—retirement, education, major purchases, and long-term wealth building.',
+        highlights: [
+          {
+            title: 'Goal-First Framing',
+            body: 'Members choose the intent of their goal before entering dollar amounts or timelines—anchoring decisions around real life expenses (like tuition vs. a vehicle) rather than abstract numbers.'
+          },
+          {
+            title: 'Persistent, Context-Tailored Calculator',
+            body: 'Testing showed members wanted the goal calculator always visible rather than collapsed, with verbiage adapted to each goal type (e.g., “How many years does this money need to last after retirement?” vs. “How long is the educational program?”).'
+          },
+          {
+            title: 'Multi-Tone Risk Questionnaire',
+            body: 'Validated risk tolerance using Likert-scale statements phrased across positive, neutral, and negative framings (e.g., framing gains & losses alongside broader swings for higher potential returns).'
+          },
+          {
+            title: 'Transparent Portfolio Breakdown & Estimator',
+            body: 'Explained bonds, ETFs, mutual funds, portfolio weights, and automatic rebalancing in plain language, paired with an interactive summary graph and goal estimator on Account Overview.'
+          }
+        ],
+        testing:
+          'Across four rounds of usability testing, members found the experience simple and approachable—and responded enthusiastically once inline definitions were added for unfamiliar terms like ETFs and automatic rebalancing.',
+        quotes: [
+          {
+            text: '“Oh I like everything about this. I do, I like this part right here (summary graph)—this is something that you can actually play with... I don’t have to leave this site, I can do everything right here.”',
+            author: 'Navy Federal Member — Summary Graph Testing'
+          },
+          {
+            text: '“I mean I would probably use it, if it is this easy. That way, you know, with Navy Fed you can just transfer money straight out of your account and so that would be pretty cool.”',
+            author: 'Navy Federal Member — Overall Usability Review'
+          }
+        ],
+        impact:
+          'Launched in 2021 to a positive member reception, opening accessible wealth-building and financial literacy tools to first-time investors. As Project Lead alongside UX writing, visual design, business analysis, and seven engineers, I championed transparent dev collaboration to keep shipped builds faithful to validated designs.',
+        artifacts: [
+          {
+            src: 'https://static.wixstatic.com/media/cc4bff_c26049a8d1f24fc882a7d373ebc1cc6d~mv2.png/v1/crop/x_336,y_110,w_1261,h_779/fill/w_800,h_494,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Mobile%20-%20Auto%20-%20Choose%20Path%20%E2%80%93%20Retirement.png',
+            caption: 'Selecting Goals — Choose Path (Retirement)',
+            wide: true
+          },
+          {
+            src: 'https://static.wixstatic.com/media/cc4bff_15c3ff05907a41029802ff0c7281576c~mv2.png/v1/crop/x_308,y_0,w_1308,h_2169/fill/w_442,h_733,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Calculator_edited.png',
+            caption: 'Persistent Goal Calculator — Desktop'
+          },
+          {
+            src: 'https://static.wixstatic.com/media/cc4bff_850fa233bf86487cadb37ebe903e5372~mv2.png/v1/crop/x_0,y_0,w_375,h_1344/fill/w_205,h_733,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Education%20Mobile.png',
+            caption: 'Tailored Education Calculator — Mobile'
+          },
+          {
+            src: 'https://static.wixstatic.com/media/cc4bff_7115d383ee6840bfa86b0d82abe519e6~mv2.png/v1/crop/x_271,y_0,w_1389,h_1585/fill/w_800,h_913,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/cc4bff_7115d383ee6840bfa86b0d82abe519e6~mv2.png',
+            caption: 'Likert-Scale Risk Questionnaire'
+          },
+          {
+            src: 'https://static.wixstatic.com/media/cc4bff_754e8838df33454fb1b4c6f5fd3e12dd~mv2.png/v1/crop/x_311,y_0,w_1305,h_1350/fill/w_637,h_659,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Portfolio%20Details.png',
+            caption: 'Portfolio Breakdown — Asset Weights & Literacy'
+          },
+          {
+            src: 'https://static.wixstatic.com/media/cc4bff_e258d6d4f12e4ca8aefc325775bed8ea~mv2.png/v1/crop/x_307,y_0,w_1310,h_4248/fill/w_605,h_1963,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Account%20Overview.png',
+            caption: 'Account Overview & Interactive Goal Estimator',
+            wide: true
+          }
+        ]
+      },
+      chatbots: {
+        tag: 'CONVERSATIONAL AI',
+        title: 'Enterprise Support Chatbots',
+        summary:
+          'Intent-driven virtual assistant flows designed to resolve high-volume customer service inquiries seamlessly.',
+        problem:
+          'Rigid keyword bots trapped users in repetitive loops and failed to preserve context when escalating to human agents.',
+        approach:
+          'Designed guided quick-reply chips, graceful fallback recovery, and warm context handoffs to live support.',
+        metrics: [
+          { value: 'Add Metric', label: 'Containment Rate' },
+          { value: 'Add Metric', label: 'CSAT Improvement' }
+        ],
+        artifactNote:
+          '[ Password-protected on Wix — share or paste your Chatbots case study copy & screens to migrate here ]'
+      },
+      '2fa': {
+        tag: 'SECURITY & IDENTITY • NAVY FEDERAL CREDIT UNION',
+        title: 'Two-Factor Authentication',
+        meta: [
+          { label: 'Role', value: 'Lead UX Designer' },
+          { label: 'Timeline', value: '2019–2020 (8 months)' },
+          { label: 'Team', value: '1 UX, 1 UX Writer, 2 PMs, 1 Engineer' },
+          { label: 'Platform', value: 'Adobe XD • Desktop, Mobile, Tablet' }
+        ],
+        summary:
+          'With account takeovers rising across financial institutions, rolling out mandatory two-factor authentication across every Navy Federal Credit Union digital touchpoint was both a member safeguard and a business necessity—requiring us to introduce an extra security step without eroding trust or mobile login momentum.',
+        metrics: [
+          { value: '+72%', label: 'Industry Account Takeovers (2019–2020)' },
+          { value: '12 / 12', label: 'Tested Members Supported Mandatory 2FA' },
+          { value: '203', label: 'Follow-Up Survey Respondents Retaining 2FA' }
+        ],
+        problem:
+          'Account takeovers rose roughly 72% from 2019 to 2020 amid widespread financial data breaches. Password-only security suffered from security fatigue and password reuse across sites, yet forcing repetitive multi-step prompts on every sign-in risked frustrating everyday mobile and web banking members.',
+        approach:
+          'Rather than repeating 2FA on every single session, we paired mandatory initial verification with enhanced backend device/browser trust—allowing members to verify once, choose a preferred fast Sign-In method (biometrics, passcode, or credentials), and seamlessly bypass repetitive prompts on trusted devices.',
+        highlights: [
+          {
+            title: 'I. Login & Verification Choice',
+            body: 'Members sign in with their preferred sequence (biometrics, username/password, or passcode) and choose push notification, SMS text, or phone call verification.'
+          },
+          {
+            title: 'II. Low-Friction Verification Sequence',
+            body: 'Clear code entry across mobile app, responsive web, and tablet—supporting native iOS one-tap SMS code autofill to minimize switching friction.'
+          },
+          {
+            title: 'III. Easy Sign-In via Biometrics',
+            body: 'Immediately invites verified members to enable biometrics or their preferred quick sign-in so future visits skip the repetitive 2-step sequence.'
+          },
+          {
+            title: 'IV. Trusted Device Memory & Safe Lockout',
+            body: 'Successful verification lets members remember their device/browser via backend trust checks, while failed verification provides clear, secure lockout guidance.'
+          }
+        ],
+        testing:
+          'We tested with 12 members (9 primarily mobile app, 2 online web, 1 both equally). All 12 agreed making 2-step mandatory was a smart move—citing strong trust in Navy Federal protecting their accounts—and appreciated the trusted-device bypass keeping mobile banking fast.',
+        impact:
+          'Login is the first impression of digital trust. Even while introducing a known step of added friction, follow-up feedback from a 203-person survey confirmed that the majority of members who enrolled in 2-step kept it enabled with high overall satisfaction.',
+        artifacts: [
+          {
+            src: 'https://static.wixstatic.com/media/cc4bff_182e01a3fb524a19a4d02d5238dffdad~mv2.png/v1/fill/w_980,h_264,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/cc4bff_182e01a3fb524a19a4d02d5238dffdad~mv2.png',
+            caption: 'Trusted-Device & Mandatory 2FA Process Map',
+            wide: true
+          },
+          {
+            src: 'https://static.wixstatic.com/media/cc4bff_0e3debad8ccf40028b757704afc0ca1e~mv2.png/v1/crop/x_0,y_0,w_887,h_555/fill/w_636,h_398,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Login.png',
+            caption: 'I. Login & Verification Method Selection'
+          },
+          {
+            src: 'https://static.wixstatic.com/media/cc4bff_9a93b819ec6a44c680a34a13d50e46a8~mv2.png/v1/crop/x_0,y_0,w_1331,h_654/fill/w_778,h_382,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Text%20Message.png',
+            caption: 'II. Verification Code & iOS SMS Autofill'
+          },
+          {
+            src: 'https://static.wixstatic.com/media/cc4bff_fc9af45f21c34978826d8252a0a81eb0~mv2.png/v1/crop/x_17,y_8,w_1313,h_637/fill/w_788,h_382,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Biometrics.png',
+            caption: 'III. Easy Sign-In via Biometrics Prompt'
+          },
+          {
+            src: 'https://static.wixstatic.com/media/cc4bff_1e2d18263fab45b6aa58dc80047f2d10~mv2.png/v1/crop/x_60,y_0,w_901,h_686/fill/w_568,h_432,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Success.png',
+            caption: 'IV. Device Remembered & Lockout Recovery States'
+          }
+        ]
+      }
+    };
+
+    const modal = document.getElementById('caseModal');
+    const modalDrawer = modal.querySelector('.modal-drawer');
+    const modalContent = document.getElementById('modalContent');
+    const closeModalBtn = document.getElementById('closeModal');
+    let lastFocusedEl = null;
+
+    function openCaseStudy(projectKey, triggerEl) {
+      const data = caseStudies[projectKey];
+      if (!data) return;
+
+      lastFocusedEl = triggerEl || document.activeElement;
+
+      const metaHtml = data.meta
+        ? `<div class="case-meta-grid">
+            ${data.meta
+              .map(
+                (item) => `
+              <div class="case-meta-item">
+                <span>${item.label}</span>
+                <strong>${item.value}</strong>
+              </div>
+            `
+              )
+              .join('')}
+          </div>`
+        : '';
+
+      const liveLinkHtml = data.liveUrl
+        ? `<div class="case-live-link">
+            <a href="${data.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-pill btn-ghost">${data.liveLabel || 'View Live Product ↗'}</a>
+          </div>`
+        : '';
+
+      const highlightsHtml = data.highlights
+        ? `<div class="case-subblocks">
+            ${data.highlights
+              .map(
+                (h) => `
+              <div class="case-subblock">
+                <h5>${h.title}</h5>
+                <p>${h.body}</p>
+              </div>
+            `
+              )
+              .join('')}
+          </div>`
+        : '';
+
+      const testingHtml = data.testing
+        ? `<div class="modal-section">
+            <h4>User Testing &amp; Validation</h4>
+            <p>${data.testing}</p>
+            ${
+              data.quotes
+                ? data.quotes
+                    .map(
+                      (q) => `
+                  <blockquote class="case-quote">
+                    ${q.text}
+                    <cite>${q.author}</cite>
+                  </blockquote>
+                `
+                    )
+                    .join('')
+                : ''
+            }
+          </div>`
+        : '';
+
+      const impactHtml = data.impact
+        ? `<div class="modal-section">
+            <h4>Impact &amp; Learnings</h4>
+            <p>${data.impact}</p>
+          </div>`
+        : '';
+
+      const artifactsHtml = data.artifacts
+        ? `<div class="artifact-gallery">
+            ${data.artifacts
+              .map(
+                (a) => `
+              <figure class="artifact-card${a.wide ? ' wide' : ''}">
+                <img src="${a.src}" alt="${a.caption}" loading="lazy" />
+                <figcaption>${a.caption}</figcaption>
+              </figure>
+            `
+              )
+              .join('')}
+          </div>`
+        : `<div class="artifact-dropzone">
+            ${data.artifactNote || '[ Drop your Figma embeds, high-res UI mockups, or architecture diagrams here ]'}
+          </div>`;
+
+      modalContent.innerHTML = `
+        <div class="eyebrow" style="margin-bottom: 0.7rem;"><span style="color: var(--gold);" aria-hidden="true">✦</span> ${data.tag}</div>
+        <h2 id="modalTitle" class="modal-title">${data.title}</h2>
+        <p class="modal-summary">${data.summary}</p>
+        ${metaHtml}
+        ${liveLinkHtml}
+
+        <div class="metrics-row">
+          ${data.metrics
+            .map(
+              (m) => `
+            <div class="metric-box">
+              <strong>${m.value}</strong>
+              <span>${m.label}</span>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+
+        <div class="modal-section">
+          <h4>The Challenge</h4>
+          <p>${data.problem}</p>
+        </div>
+
+        <div class="modal-section">
+          <h4>Neuroscience &amp; UX Approach</h4>
+          <p>${data.approach}</p>
+          ${highlightsHtml}
+        </div>
+
+        ${testingHtml}
+        ${impactHtml}
+
+        <div class="modal-section">
+          <h4>Visual Artifacts &amp; Screens</h4>
+          ${artifactsHtml}
+        </div>
+      `;
+
+      modalDrawer.scrollTop = 0;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      closeModalBtn.focus();
+    }
+
+    function hideCaseStudy() {
+      if (!modal.classList.contains('open')) return;
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+      if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        lastFocusedEl.focus();
+      }
+    }
+
+    cards.forEach((card) => {
+      card.addEventListener('click', () => openCaseStudy(card.dataset.project, card));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openCaseStudy(card.dataset.project, card);
+        }
+      });
+    });
+
+    closeModalBtn.addEventListener('click', hideCaseStudy);
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        hideCaseStudy();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        hideCaseStudy();
+      }
+    });
+  </script>
+</body>
+</html>
